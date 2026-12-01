@@ -11,8 +11,8 @@
 | 작성자 | 서승하 · 목포대학교 컴퓨터공학과 [직접 확인/기입 필요: 학과 정식 명칭] (학번은 개인정보라 저장소에 적지 않음) |
 | 최종 발표 | 2026년 12월 16일(수), 약 5분 |
 | 결과물 | 설치 없이 더블클릭으로 실행되는 `kiosk-standalone.html` · React + TypeScript 소스 · 테스트 · 검증 스크립트 |
-| 저장소 | [직접 기입 필요: GitHub 저장소 URL] (GitHub 저장소 이름은 영문만 되므로 예: `hci-seoul-subway-kiosk`, 설명란에 "휴먼컴퓨터인터페이스 서울 지하철 키오스크") |
-| 웹에서 바로 실행 | [직접 기입 필요: GitHub Pages 주소 — 예: `https://[아이디].github.io/hci-seoul-subway-kiosk/`] (08 방법 0) |
+| 저장소 | **https://github.com/racoon809/-HCI-Seoul-Subway-Kiosk** |
+| **웹에서 바로 실행** | **https://racoon809.github.io/-HCI-Seoul-Subway-Kiosk/** (GitHub Pages — 브라우저로 바로) |
 
 <p align="center"><img src="docs/demo/demo_4lang.gif" width="560" alt="데모: 잠실에서 출발 — 한국어 카드 결제 → 영어 현금 결제 → 일본어 카드 결제 → 중국어 현금 결제, 모두 완료까지"></p>
 
