@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+# 시연 영상 만들 때 생기는 임시 화면
+docs/demo/.frames
+# 운영체제 · 편집기 · 환경 파일
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.vscode
+.idea
+*.zip

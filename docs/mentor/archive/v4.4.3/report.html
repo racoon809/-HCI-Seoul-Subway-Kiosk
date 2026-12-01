@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>멘토 보고 v4.4.3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; background: #F3F5F8; font-family: "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; color: #0E1726; word-break: keep-all; }
+  .page { padding: 52px 52px 40px; }
+  .eyebrow { font-size: 22px; font-weight: 800; color: #4A5568; }
+  .sub { font-size: 20px; color: #4A5568; margin-top: 6px; }
+  section { background: #fff; border-radius: 28px; padding: 30px 30px 26px; margin-top: 24px; box-shadow: 0 1px 2px rgba(14,23,38,.06); }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .num { width: 46px; height: 46px; border-radius: 50%; background: #0E1726; color: #fff; font-size: 23px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .num.g { background: #047857; }
+  h2 { font-size: 31px; font-weight: 900; line-height: 1.25; }
+  .what { font-size: 21px; color: #3D4A5C; margin: 12px 0 16px 62px; line-height: 1.55; }
+  .what b { color: #0E1726; }
+  .quote { display: inline-block; font-size: 19px; font-weight: 800; color: #0B4FB3; background: #E8F0FC; border-radius: 10px; padding: 4px 12px; margin: 18px 0 6px; }
+  .why { font-size: 18px; color: #3D4A5C; margin: 4px 0 12px 2px; line-height: 1.55; }
+  .why b { color: #0E1726; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  figure { display: flex; flex-direction: column; gap: 8px; }
+  figure img { width: 100%; display: block; border-radius: 16px; border: 1.5px solid #DCE1E8; }
+  figcaption { align-self: flex-start; font-size: 17px; font-weight: 900; padding: 4px 12px; border-radius: 999px; }
+  .b figcaption { background: #E3E7ED; color: #3D4A5C; }
+  .a figcaption { background: #0B4FB3; color: #fff; }
+  .note { font-size: 17px; color: #4A5568; margin-top: 12px; line-height: 1.55; }
+  .q { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 6px 62px; }
+  .v { background: #F3F5F8; border-radius: 16px; padding: 14px 18px; font-size: 21px; font-weight: 700; line-height: 1.4; }
+  .v span { display: inline-block; font-size: 15px; font-weight: 900; color: #0B4FB3; background: #E8F0FC; border-radius: 6px; padding: 2px 8px; margin-bottom: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .stat { background: #0E1726; color: #fff; border-radius: 22px; padding: 20px 22px; }
+  .stat .k { font-size: 17px; color: #AEB8C8; font-weight: 700; }
+  .stat .val { font-size: 32px; font-weight: 900; margin-top: 4px; }
+  .stat .s { font-size: 15px; color: #C9D2E0; margin-top: 4px; line-height: 1.45; }
+  .ask { margin-top: 20px; background: #fff; border: 2px solid #0B4FB3; border-radius: 22px; padding: 20px 24px; font-size: 20px; line-height: 1.6; }
+  .ask b { color: #0B4FB3; }
+  .sign { margin-top: 16px; font-size: 16px; color: #6B7686; text-align: right; }
+</style></head>
+<body>
+
+<div class="page" id="p1">
+  <div class="eyebrow">서울 지하철 유니버설 키오스크 · HCI · 서승하 · 1 / 4</div>
+  <div class="sub">실제 실행 화면 — 왼쪽 이전 버전 → 오른쪽 현재 v4.4.3</div>
+  <section>
+    <div class="head"><span class="num">1</span><h2>말씀하신 두 화면, 이렇게 고쳤습니다</h2></div>
+    <div class="quote">"UI가 오류인 것처럼 보임"</div>
+    <p class="why">원인: 결제 방식 칸 안의 내용(약 430px)이 칸(약 330px)보다 커서 <b>아이콘이 칸 위로, → 원이 칸 아래로 튀어나왔습니다.</b> → 원을 없애고(칸 전체가 버튼), 아이콘 72, 아래 설명 자리를 고정해 <b>두 칸의 높이·정렬을 맞췄습니다.</b></p>
+    <div class="pair">
+      <figure class="b"><figcaption>v4.4 (이전)</figcaption><img src="src/pay_before.png"></figure>
+      <figure class="a"><figcaption>v4.4.3 (현재)</figcaption><img src="src/pay_after.png"></figure>
+    </div>
+    <div class="quote">"전체 가운데 정렬인데, 왜 카드 인식만 왼쪽 정렬?"</div>
+    <p class="why">원인: 카드 인식 상자에 정렬 지정이 없어 <b>기본값(왼쪽)</b>으로 붙었습니다. 상자 안 제목·카드 종류·잔액·안내와 오른쪽 제목까지 <b>가운데로 맞춰 좌우 대칭</b>으로 정리했습니다.</p>
+    <div class="pair">
+      <figure class="b"><figcaption>v4.4 (이전)</figcaption><img src="src/charge_before.png"></figure>
+      <figure class="a"><figcaption>v4.4.3 (현재)</figcaption><img src="src/charge_after.png"></figure>
+    </div>
+  </section>
+  <div class="sign">v4.4.3 · 2026.11.30 · 서울교통공사 화면은 학술용 비공식 재현입니다</div>
+</div>
+
+<div class="page" id="p2">
+  <div class="eyebrow">서울 지하철 유니버설 키오스크 · HCI · 서승하 · 2 / 4</div>
+  <div class="sub">실제 실행 화면 — 왼쪽 이전 버전 → 오른쪽 현재 v4.4.3</div>
+  <section>
+    <div class="head"><span class="num g">2</span><h2>초록 불빛 — 넣을 곳이 한눈에</h2></div>
+    <p class="what">밝은 화면에서 잘 안 보이던 <b>노란 불빛을 초록으로</b> 바꿨습니다. 기계 그림의 켜진 칸 · 실물 장치 패널 · 안내 문구 <b>"초록 불"</b>까지 같은 색. v4.4.2에서는 불빛 위치 안내를 <b>기계 그림 바로 아래</b>로 옮겨 왼쪽 안내가 가려지지 않게 했습니다.</p>
+    <div class="pair">
+      <figure class="b"><figcaption>v4.3 (이전)</figcaption><img src="src/light_before.png"></figure>
+      <figure class="a"><figcaption>v4.4.3 (현재)</figcaption><img src="src/light_after.png"></figure>
+    </div>
+  </section>
+  <div class="sign">v4.4.3 · 2026.11.30 · 서울교통공사 화면은 학술용 비공식 재현입니다</div>
+</div>
+
+<div class="page" id="p3">
+  <div class="eyebrow">서울 지하철 유니버설 키오스크 · HCI · 서승하 · 3 / 4</div>
+  <div class="sub">실제 실행 화면 — 왼쪽 이전 버전 → 오른쪽 현재 v4.4.3</div>
+  <section>
+    <div class="head"><span class="num">3</span><h2>출발역은 버튼 하나 · 숨통 트인 여백</h2></div>
+    <p class="what">출발역 칸 · ①② 번호 · 배지를 덜어내고 <b>"도착역을 고르세요" 질문 하나</b>만 크게. 출발역은 <b>[서울역에서 출발 · 다른 역에서 출발]</b> 버튼 하나, 간격 <b>12 → 20</b> · 결제 화면 <b>22 → 28</b>.</p>
+    <div class="pair">
+      <figure class="b"><figcaption>v4.2 (이전)</figcaption><img src="src/org_before.png"></figure>
+      <figure class="a"><figcaption>v4.4.3 (현재)</figcaption><img src="src/org_after.png"></figure>
+    </div>
+    <p class="note">※ 역 카드 셋째 줄이 반만 보이는 것은 잘린 것이 아니라, <b>아래로 넘겨 더 볼 수 있다</b>는 표시입니다.</p>
+    <div class="quote">영어 · 확대 모드도 같이 정리 (v4.4.2)</div>
+    <p class="why">확대 모드 영어 화면에서 출발역 버튼이 <b>오른쪽 자판 밑으로 밀려 들어가고</b>, 역 카드의 노선 표기가 글자 단위로 쪼개졌습니다. 버튼은 모자라면 다음 줄로, 역 카드는 확대 모드에서 <b>2열</b>, 제목 <b>32</b>, 단계 표시는 지금 단계 이름만 남겨 현재 역 이름이 잘리지 않게 했습니다.</p>
+    <div class="pair">
+      <figure class="b"><figcaption>v4.4.1 확대·영어 (이전)</figcaption><img src="src/en_zoom_before.png"></figure>
+      <figure class="a"><figcaption>v4.4.3 확대·영어 (현재)</figcaption><img src="src/en_zoom_after.png"></figure>
+    </div>
+  </section>
+  <div class="sign">v4.4.3 · 2026.11.30 · 서울교통공사 화면은 학술용 비공식 재현입니다</div>
+</div>
+
+<div class="page" id="p4">
+  <div class="eyebrow">서울 지하철 유니버설 키오스크 · HCI · 서승하 · 4 / 4</div>
+  <div class="sub">v4.4.3 최종 검증</div>
+  <section>
+    <div class="head"><span class="num">4</span><h2>4개 국어 화면 = 음성, 클릭·터치 기기까지 실측</h2></div>
+    <p class="what">화면 문구와 음성이 <b>같은 문장</b>을 씁니다. 결제 질문 4개 국어:</p>
+    <div class="q">
+      <div class="v"><span>한국어</span><br>결제 방식을 선택해주세요</div>
+      <div class="v"><span>English</span><br>Please select a payment method</div>
+      <div class="v"><span>日本語</span><br>お支払い方法を選択してください</div>
+      <div class="v"><span>中文</span><br>请选择支付方式</div>
+    </div>
+    <p class="what" style="margin-top:14px">불빛도 초록 불 · green light · 緑のランプ · 绿灯 로 통일. 승차권 · 충전 · 카드 구매 모두 <b>카드(신용·체크·트래블카드·휴대폰)와 현금</b>을 받습니다 — 충전 카드 결제는 실제 기계(현금만)와 다른 <b>개선 제안</b>입니다.</p>
+  </section>
+  <div class="stats">
+    <div class="stat"><div class="k">화면 실측 (실제 Chrome)</div><div class="val">180 / 180</div><div class="s">화면 19종 × 4개 언어 × 확대 끔·켬 = 152개 조합 + 결제 칸·충전 카드 28개 — 잘림·넘침·겹침 0px</div></div>
+    <div class="stat"><div class="k">접근성 감사 (axe-core)</div><div class="val">위반 0건</div><div class="s">화면 21종 × 테마 3종 = 63개 조합 · 색 대비 포함</div></div>
+    <div class="stat"><div class="k">자동 테스트</div><div class="val">379 / 379</div><div class="s">4개 국어 화면·음성 문장 · 화면 맞춤 포함</div></div>
+    <div class="stat"><div class="k">실행 파일</div><div class="val">더블클릭</div><div class="s">설치·인터넷 없이 · SHA-256 2e23c6a8…</div></div>
+    <div class="stat"><div class="k">기기 6종 (클릭 · 터치)</div><div class="val">완료까지 통과</div><div class="s">PC·노트북은 마우스 클릭, 태블릿·스마트폰은 손가락 터치로 승차권·충전 모두 · 터치 뒤 hover 잔상 0</div></div>
+    <div class="stat"><div class="k">작은 화면</div><div class="val">[크게 보기]</div><div class="s">가로 스마트폰 버튼 16 → 36px · 세로 스마트폰은 돌리기·확대 안내</div></div>
+  </div>
+  <div class="ask">
+    <b>여쭙고 싶은 점</b> — ① 초록 불빛이 어르신께 충분히 눈에 띄는지,
+    ② 실제 기계와 달리 충전에도 카드를 허용한 방향이 괜찮을지,
+    ③ 완료 표시도 초록이라 색 뜻이 겹치는데 괜찮을지 의견 부탁드립니다.
+    (실제 합성 음성 발음은 발표 기기에서 직접 들어 확인할 예정입니다.)
+  </div>
+  <div class="sign">v4.4.3 · 2026.11.30 · 서울교통공사 화면은 학술용 비공식 재현입니다</div>
+</div>
+</body></html>

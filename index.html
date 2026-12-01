@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 파비콘을 data URI로 인라인: 단일 HTML을 어디로 옮겨도 별도 파일이 필요 없음 -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F4B'/%3E%3Crect x='18' y='12' width='28' height='30' rx='7' fill='%23fff'/%3E%3Crect x='18' y='27' width='28' height='3' fill='%230B1F4B'/%3E%3Cpath d='M24 50l4-8M40 50l-4-8' stroke='%23FFC72C' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>서울 지하철 유니버설 키오스크 프로토타입 · Seoul Metro Universal Kiosk</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!--
+      실행 안내 폴백 (일반 스크립트 — 모듈이 막혀도 실행됨)
+      이 파일(소스용 index.html)을 더블클릭하면 /src/main.tsx(TypeScript 원본)를 브라우저가 해석할 수 없어 빈 화면이 된다.
+      그런 경우에만 1.5초 뒤 올바른 실행 방법을 화면에 보여 준다. 정상 실행·빌드 결과에서는 앱이 먼저 그려지므로 표시되지 않는다.
+    -->
+    <script>
+      (function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (!root || root.children.length > 0) return;
+          var isFile = location.protocol === 'file:';
+          root.innerHTML =
+            '<div style="max-width:720px;margin:48px auto;padding:28px 32px;border-radius:16px;background:#fff;' +
+            'font:16px/1.7 system-ui,\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif;color:#0f172a;box-shadow:0 10px 30px rgba(0,0,0,.12)">' +
+            '<h1 style="font-size:24px;margin:0 0 8px">⚠ 이 HTML은 직접 열어서 실행할 수 없습니다</h1>' +
+            '<p style="margin:0 0 16px;color:#475569">' +
+            (isFile
+              ? '지금 연 파일은 <b>소스 코드용 index.html</b> 이거나, 서버가 필요한 빌드 결과입니다. 브라우저는 file:// 에서 JSX 원본과 ES 모듈을 불러오지 못합니다(CORS · origin null).'
+              : '앱 스크립트를 불러오지 못했습니다. 개발 서버가 실행 중인지 확인해 주세요.') +
+            '</p>' +
+            '<ol style="margin:0;padding-left:20px">' +
+            '<li><b>서버 없이 더블클릭</b>: 프로젝트 폴더의 <code>kiosk-standalone.html</code> 또는 <code>dist-single/index.html</code> 을 여세요.<br>' +
+            '없다면 터미널에서 <code>npm install</code> → <code>npm run build:single</code></li>' +
+            '<li><b>개발 서버</b>: <code>npm install</code> → <code>npm run dev</code> → http://localhost:5173</li>' +
+            '<li><b>배포용 빌드 확인</b>: <code>npm run serve</code> → http://localhost:4173</li>' +
+            '</ol></div>';
+        }, 1500);
+      })();
+    </script>
+  </body>
+</html>

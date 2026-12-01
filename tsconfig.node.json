@@ -1,0 +1,11 @@
+{
+  // 빌드 설정(vite·vitest)과 Node 스크립트(scripts/*.ts·*.mjs) — 스크립트가 import하는 src도 함께 검사
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["vite.config.ts", "vitest.config.ts", "scripts", "src", "tests/fixtures"]
+}

@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 테마 토큰 ─────────────────────────────────────────────
+ * data-theme = light(라이트) · dark(다크) · contrast(고대비)
+ * 모든 화면 요소는 이 변수만 사용하므로 테마 전환 시 코드 수정 없이 색이 바뀐다.
+ * 대비 기준(측정값은 CHANGELOG_v2.md 대비 표 참고)
+ *   라이트·다크: 글자 4.5:1 이상(WCAG AA) · 고대비: 글자 7:1 이상(WCAG AAA)
+ * --c-ok / --c-warn 은 '글자색'으로 쓰일 때 기준을 맞추고,
+ * 같은 색을 '배경'으로 쓸 때의 글자색은 --c-ok-ink / --c-warn-ink 로 따로 둔다.
+ * ───────────────────────────────────────────────────────── */
+.kiosk-screen,
+.kiosk-screen[data-theme='light'] {
+  --c-bg: 243 245 248;          /* v4.1 bg/screen #F3F5F8 */
+  --c-surface: 255 255 255;     /* surface-card */
+  --c-sunken: 238 241 245;      /* v4.1 util #EEF1F5 — 카드 안 묶음·보조 버튼 */
+  --c-ink: 14 23 38;            /* v4.1 text/primary #0E1726 — 흰 바탕 18.0:1 */
+  --c-muted: 74 85 104;         /* v4.1 text/sub #4A5568 — 7.5:1 */
+  --c-line: 220 225 232;        /* v4.1 #DCE1E8 — 구분선·비활성 표시에만 */
+  --c-brand: 11 79 179;         /* v4.1 action/primary #0B4FB3 (흰 글자 7.5:1) */
+  --c-brand-ink: 255 255 255;
+  --c-cta: 4 120 87;             /* v4.4 안내 불빛 #047857 (흰 글자 5.5:1 · 흰 바탕 위 5.5:1) — v4.1~v4.3 노랑 #FFC400은 흰 바탕 1.6:1 */
+  --c-cta-ink: 255 255 255;
+  --c-glow: 5 150 105;            /* v4.4 #059669 — 흰 바탕 위 3.8:1 (초점 테두리·불빛 3:1 이상) */
+  --c-ok: 18 122 69;            /* v4.1 status/done #127A45 */
+  --c-ok-ink: 255 255 255;
+  --c-warn: 180 35 24;           /* v4.1 help/staff #B42318 */
+  --c-warn-ink: 255 255 255;
+  --c-hero: 14 23 38;          /* 완료 카드: 라이트에서도 어두운 고대비 카드 */
+  --c-hero-ink: 255 255 255;
+  --c-hero-accent: 255 199 44;
+  --c-tint: 232 240 252;        /* v4.1 아이콘 칸 바탕 #E8F0FC */
+  --c-tint-ink: 11 79 179;      /* v4.1 #0B4FB3 — tint 위 6.6:1 */
+  /* v2.7 면·깊이 토큰 — 라이트·다크는 그림자로 영역을 나누고, 고대비에서만 선을 쓴다 */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px -6px rgba(15, 23, 42, .12);
+  --shadow-raised: 0 2px 4px rgba(15, 23, 42, .08), 0 16px 36px -10px rgba(15, 23, 42, .28);
+  --hc-edge: none;
+  color-scheme: light;
+}
+/* ── 다크 모드: 눈부심을 줄인 남색 계열 배경 + 밝은 전경 ── */
+.kiosk-screen[data-theme='dark'] {
+  --c-bg: 10 15 28;
+  --c-surface: 24 33 52;
+  --c-sunken: 31 42 64;
+  --c-ink: 241 245 249;
+  --c-muted: 168 182 200;
+  --c-line: 61 76 99;
+  --c-brand: 37 76 168;
+  --c-brand-ink: 241 245 249;
+  --c-cta: 52 211 153;           /* v4.4 #34D399 — 어두운 바탕 위 밝은 초록, 글자는 검정 */
+  --c-cta-ink: 0 0 0;
+  --c-glow: 52 211 153;
+  --c-ok: 52 199 112;           /* v2.7: 밝아진 보조 면(sunken) 위에서도 AA — v2.6의 22 163 88은 sunken 위 4.38:1 */
+  --c-ok-ink: 0 0 0;           /* 밝은 초록 위 흰 글자는 대비 부족 → 검정 */
+  --c-warn: 239 83 66;
+  --c-warn-ink: 0 0 0;
+  --c-hero: 2 6 23;
+  --c-hero-ink: 241 245 249;
+  --c-hero-accent: 255 199 44;
+  --c-tint: 37 52 84;
+  --c-tint-ink: 176 204 255;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 10px 28px -8px rgba(0, 0, 0, .65);
+  --shadow-raised: 0 1px 0 rgba(255, 255, 255, .07) inset, 0 18px 40px -10px rgba(0, 0, 0, .8);
+  --hc-edge: none;
+  color-scheme: dark;
+}
+/* ── 고대비 모드: 검정 배경 + 흰/노랑/밝은 초록·주황 전경 (모든 글자 7:1 이상, WCAG AAA) ── */
+.kiosk-screen[data-theme='contrast'] {
+  --c-bg: 0 0 0;
+  --c-surface: 0 0 0;
+  --c-sunken: 24 24 24;
+  --c-ink: 255 255 255;
+  --c-muted: 230 230 230;
+  --c-line: 255 255 255;
+  --c-brand: 0 0 0;
+  --c-brand-ink: 255 232 0;
+  --c-cta: 0 235 130;            /* v4.4 고대비 초록 — 검정 바탕 12:1, 글자는 검정 */
+  --c-cta-ink: 0 0 0;
+  --c-glow: 0 235 130;
+  --c-ok: 0 200 100;           /* 검정 대비 9.4:1 (v2: 0 112 52 → 3.4:1) */
+  --c-ok-ink: 0 0 0;
+  --c-warn: 255 107 90;        /* 검정 대비 7.5:1 (v2: 180 30 20 → 3.1:1) */
+  --c-warn-ink: 0 0 0;
+  --c-hero: 0 0 0;
+  --c-hero-ink: 255 255 255;
+  --c-hero-accent: 255 232 0;
+  --c-tint: 24 24 24;
+  --c-tint-ink: 255 232 0;
+  --shadow-card: none;          /* 고대비: 그림자 대신 명확한 흰 경계선 */
+  --shadow-raised: none;
+  --hc-edge: 2px solid rgb(255 255 255);
+  color-scheme: dark;
+}
+.kiosk-screen[data-theme='contrast'] header { border-bottom: 3px solid rgb(255 232 0); }
+.kiosk-screen[data-theme='contrast'] [aria-selected='true'] { outline: 4px solid rgb(255 232 0); outline-offset: 2px; }
+.kiosk-screen[data-theme='contrast'] .hero-card { outline: 3px solid rgb(255 232 0); }
+/* v2.7.1 요금 막대: 고대비에서는 brand가 검정이라 배경과 같아진다 → 운임 칸을 흰색으로 */
+.kiosk-screen[data-theme='contrast'] .fare-seg { background-color: rgb(255 255 255); }
+
+/* ── v2.7 면(Surface) 컴포넌트 ──
+ * k-card  : 흰 카드 + 부드러운 그림자 (영역 구분의 기본 단위)
+ * k-raised: 한 단계 떠 있는 카드(선택·주요 행동)
+ * k-soft  : 카드 안의 연한 묶음·보조 버튼(배경 톤 차이만)
+ * hc-edge : 고대비 테마에서만 2px 흰 경계선(라이트·다크에서는 아무것도 그리지 않음)
+ * 경계선은 outline(안쪽)으로 그려 레이아웃 크기가 테마마다 바뀌지 않는다. 포커스 링(box-shadow ring)과 겹치지 않는다. */
+.k-card { background-color: rgb(var(--c-surface)); box-shadow: var(--shadow-card); outline: var(--hc-edge); outline-offset: -2px; }
+.k-raised { background-color: rgb(var(--c-surface)); box-shadow: var(--shadow-raised); outline: var(--hc-edge); outline-offset: -2px; }
+.k-soft { background-color: rgb(var(--c-sunken)); outline: var(--hc-edge); outline-offset: -2px; }
+.hc-edge { outline: var(--hc-edge); outline-offset: -2px; }
+.k-card:focus-visible, .k-raised:focus-visible, .k-soft:focus-visible, .hc-edge:focus-visible { outline: 4px solid rgb(var(--c-glow)); outline-offset: 2px; }
+
+/* 키오스크 바깥 페이지 배경도 테마에 맞춤 */
+body { transition: background-color .3s ease; }
+body[data-page-theme='dark'], body[data-page-theme='contrast'] { background: #0b0f17; }
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: #d9dee6; -webkit-font-smoothing: antialiased; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* 하드웨어 LED Glow/Pulse (v4.4 초록 #34D399) — 1.6초 주기(0.6Hz): WCAG 2.3.1 '초당 3회 이하' 충족 */
+@keyframes hwGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .9), 0 0 22px 6px rgba(52, 211, 153, .45); }
+  50%      { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0), 0 0 42px 16px rgba(52, 211, 153, .8); }
+}
+.hw-on { animation: hwGlow 1.6s ease-in-out infinite; }
+
+/* 움직임 줄이기 설정 사용자: 점멸 대신 정적인 굵은 테두리·빛으로 대체 */
+@media (prefers-reduced-motion: reduce) {
+  .hw-on { animation: none; box-shadow: 0 0 0 6px rgba(52, 211, 153, .95), 0 0 30px 10px rgba(52, 211, 153, .6); }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* 스크롤바 (키오스크 터치 스크롤) */
+.kiosk-screen ::-webkit-scrollbar { width: 12px; height: 10px; }
+.kiosk-screen ::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 8px; border: 2px solid rgb(var(--c-bg)); }
+
+/* ── 확대 모드: 화면 내용을 1.15배 확대 ──
+ * 확대하면 글자·버튼이 커져 내용이 화면 높이를 넘는다(v2.1 초판: 완료 화면의 [받았어요] 버튼이 화면 밖으로 밀림).
+ * → 각 화면을 main 높이에 고정하고(내부 목록은 각자 스크롤), 공간이 모자라면 아래 규칙으로 덜 중요한 것부터 줄인다.
+ *   · 위치 안내 그림(.guide-graphic): 위쪽('지금 보는 화면')부터 가려 불 켜진 장치 줄과 버튼을 남김
+ *   · 키패드 사용 중: 출발/환승/도착 선택기·결과 개수 줄을 접어 결과 카드 자리 확보
+ *   · 키·카드·서비스 아이콘의 CSS 크기를 줄임(확대 후 실제 크기는 여전히 60px 이상)
+ * ※ Chrome 128+의 표준 zoom은 %높이를 확대 전 기준으로 계산하므로 height:100%가 main과 정확히 같다. */
+.kiosk-screen.kiosk-zoom main { zoom: 1.15; overflow: hidden; }
+.kiosk-screen.kiosk-zoom main > * { height: 100%; min-height: 0; }
+.kiosk-screen.kiosk-zoom .guide-graphic { align-items: flex-end; }
+.kiosk-screen.kiosk-zoom .method-art svg { width: 40px; height: 40px; } /* v2.7.1: 결제 수단 카드 — 확대 시 그림을 줄여 수단 이름이 단어 중간에서 끊기지 않게 */
+.kiosk-screen.kiosk-zoom .method-map svg { width: 56px; height: auto; }
+.kiosk-screen.kiosk-zoom .menu-icon svg { height: 76px; width: auto; } /* v2.7: 서비스 일러스트를 줄여 카드 글자 자리 확보 */
+.kiosk-screen.kiosk-zoom .kp-collapsible { display: none; } /* 키패드가 열린 동안 결과 카드 한 줄 이상 확보 */
+/* 확대 후 실제 크기 = CSS 값 × 1.15 → 키 56px ≈ 64px, 카드 120px ≈ 138px (60px 터치 기준 유지) */
+.kiosk-screen.kiosk-zoom .kp-key { min-height: 56px; }
+.kiosk-screen.kiosk-zoom .station-card { min-height: 120px; }
