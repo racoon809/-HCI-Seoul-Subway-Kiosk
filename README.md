@@ -4,13 +4,15 @@
 
 [![웹에서 바로 실행](https://img.shields.io/badge/%EC%9B%B9%EC%97%90%EC%84%9C_%EB%B0%94%EB%A1%9C_%EC%8B%A4%ED%96%89-GitHub_Pages-2ea44f)](https://racoon809.github.io/-HCI-Seoul-Subway-Kiosk/) ![테스트](https://img.shields.io/badge/tests-399%2F399-2ea44f) ![접근성](https://img.shields.io/badge/axe--core-%EC%9C%84%EB%B0%98_0-2ea44f) ![언어](https://img.shields.io/badge/%ED%95%9C%C2%B7%EC%98%81%C2%B7%EC%9D%BC%C2%B7%EC%A4%91-4%EA%B0%9C_%EC%96%B8%EC%96%B4-0052a4) ![React](https://img.shields.io/badge/React_18-TypeScript-3178c6)
 
-> **과제명**: 디지털 소외계층(고령층 · 외국인 관광객)을 위한 서울 지하철 1회용 승차권 발매 · 교통카드 충전 키오스크 UI/UX 개선 웹 프로토타입
-> **교과목**: 휴먼컴퓨터인터페이스 (HCI) 개인 프로젝트 — Claude Code를 활용한 기획 결과물 구현 및 공유
-> **작성자**: 서승하 · 목포대학교 컴퓨터공학과 [직접 확인/기입 필요: 학과 정식 명칭]
-> **발표**: 2026년 12월 3일, 약 5분 [직접 확인/기입 필요: 요일 — 달력상 12월 3일은 목요일]
-> **웹에서 바로 실행**: https://racoon809.github.io/-HCI-Seoul-Subway-Kiosk/
-> **GitHub 저장소**: https://github.com/racoon809/-HCI-Seoul-Subway-Kiosk
-> **단독 실행 파일**: [`kiosk-standalone.html`](kiosk-standalone.html) — 설치 · 인터넷 없이 더블클릭
+| 항목 | 내용 |
+|---|---|
+| **과제명** | 디지털 소외계층(고령층 · 외국인 관광객)을 위한 서울 지하철 1회용 승차권 발매 · 교통카드 충전 키오스크 UI/UX 개선 웹 프로토타입 |
+| **교과목** | 휴먼컴퓨터인터페이스 (HCI) 개인 프로젝트 — Claude Code를 활용한 기획 결과물 구현 및 공유 |
+| **작성자** | 서승하 · 목포대학교 컴퓨터공학과 [직접 확인/기입 필요: 학과 정식 명칭] |
+| **발표** | 2026년 12월 3일, 약 5분 [직접 확인/기입 필요: 요일 — 달력상 12월 3일은 목요일] |
+| **웹에서 바로 실행** | https://racoon809.github.io/-HCI-Seoul-Subway-Kiosk/ |
+| **GitHub 저장소** | https://github.com/racoon809/-HCI-Seoul-Subway-Kiosk |
+| **단독 실행 파일** | [`kiosk-standalone.html`](kiosk-standalone.html) — 설치 · 인터넷 없이 더블클릭 |
 
 <p align="center"><img src="docs/demo/demo_4lang.gif" width="560" alt="데모: 잠실에서 출발 — 한국어 카드 결제 → 영어 현금 결제 → 일본어 카드 결제 → 중국어 현금 결제, 모두 완료까지"></p>
 
