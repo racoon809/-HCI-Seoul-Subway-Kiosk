@@ -1017,11 +1017,11 @@ v4.1 설계에서 "현장 사진으로 확인할 것"으로 남긴 네 가지는
 
 | 노선 이름 — v4.4.4 | v4.4.5 |
 |---|---|
-| ![](docs/screens_pure/mentor/5-1_노선표기_두언어_이전_v4.4.4.png) | ![](docs/screens_pure/mentor/5-1_노선표기_한국어만_현재.png) |
+| ![](docs/screens_pure/compare/5-1_노선표기_두언어_이전_v4.4.4.png) | ![](docs/screens_pure/compare/5-1_노선표기_한국어만_현재.png) |
 
 | 결제 질문 — v4.4.4 | v4.4.5 |
 |---|---|
-| ![](docs/screens_pure/mentor/5-2_결제질문_왼쪽정렬_이전_v4.4.4.png) | ![](docs/screens_pure/mentor/5-2_결제질문_가운데정렬_현재.png) |
+| ![](docs/screens_pure/compare/5-2_결제질문_왼쪽정렬_이전_v4.4.4.png) | ![](docs/screens_pure/compare/5-2_결제질문_가운데정렬_현재.png) |
 
 ### 9-15. v4.4.6 — 4개 국어 × 카드 · 현금 데모 영상
 
