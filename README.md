@@ -9,7 +9,7 @@
 | 대상 사용자 | 주 사용자(Primary) 고령층 · 보조 사용자(Secondary) 외국인 관광객 |
 | 최종 발표 | 2026년 12월 3일 · 약 5분 |
 | 저장소 · 브랜치 | https://github.com/racoon809/-HCI-Seoul-Subway-Kiosk · `휴먼컴퓨터인터페이스_프로젝트` |
-| 웹 실행 (GitHub Pages) | https://racoon809.github.io/-HCI-Seoul-Subway-Kiosk/ — 외부 PC 환경에서의 접속 검증은 미완료(→ [05](#05--시연-자료와-실행-방법)) |
+| 웹 실행 (GitHub Pages) | https://racoon809.github.io/-HCI-Seoul-Subway-Kiosk/ |
 | 설치 없이 실행 | [`kiosk-standalone.html`](kiosk-standalone.html)을 내려받아 더블클릭(인터넷 불필요) |
 | 기준 시점 | 구현 v4.4.7 · 빌드 2026-12-01(SHA-256 `ecfd6d94…`) · 검증 재실행 2026-12-02 · README 수정 2026-12-03(문서 · 녹화 스크립트만 수정, 앱 코드 · 실행 파일 변경 없음). `SUBMISSION_REPORT.md` §1~§8은 v2.6(2026-11-27) 기록 |
 
