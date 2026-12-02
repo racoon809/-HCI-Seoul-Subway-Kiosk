@@ -17,6 +17,7 @@
  *   docs/demo/clips/0N_<언어>_<결제>.mp4  시나리오별 클립
  *   docs/demo/DEMO_CHECK.md           녹화하면서 확인한 값(언어 · 단계 · 다른 언어 섞임 · 결제 결과)
  *
+ * 제목 화면(표지) 없이 앱 화면만 녹화한다.
  * 화면 위 표시 — 녹화용으로만, 앱 바깥(위쪽 연구자용 제어 바 자리)에 시나리오 이름표를, 누르는 곳에 동그라미를 잠깐 띄운다.
  * 앱 코드는 건드리지 않는다. 시스템에 ffmpeg가 있어야 영상으로 잇는다(없으면 찍은 화면 PNG만 남김).
  * Playwright 영상 녹화는 별도 ffmpeg 다운로드가 필요해서, 화면을 초당 FPS장 찍어 시스템 ffmpeg로 잇는다.
@@ -102,14 +103,6 @@ const look = (p: Page, l: Lang): Promise<Check> => p.evaluate(({ src }) => {
   return { step: document.querySelector('main')?.getAttribute('aria-label') ?? '', lang: document.documentElement.lang, mixed };
 }, { src: FOREIGN[l] });
 
-async function titleCard(b: Browser, title: string, sub: string, ms: number) {
-  const p = await b.newPage({ viewport: { width: W, height: H } });
-  await p.setContent(`<meta charset="utf-8"><body style="margin:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:#0B1220;color:#fff;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif">
-    <div style="font-size:30px;font-weight:700;color:#34D399;letter-spacing:.04em">서울 지하철 유니버설 키오스크 · 데모</div>
-    <div style="font-size:84px;font-weight:900;line-height:1.15">${title}</div><div style="font-size:36px;font-weight:600;line-height:1.3;color:#CBD5E1">${sub}</div></body>`);
-  await hold(p, ms); await p.close();
-}
-
 async function run(b: Browser, s: Scenario, log: string[]) {
   const p = await b.newPage({ viewport: { width: W, height: H }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
   await p.clock.setFixedTime(new Date('2026-12-16T10:00:00+09:00'));
@@ -158,14 +151,9 @@ const parts: string[] = [];
 const clipSec: string[] = [];
 let totalSec = 0;
 let ok = true;
-// 통합본 맨 앞 제목
-dir = `${TMP}/00_intro`; mkdirSync(dir, { recursive: true }); frame = 0;
-await titleCard(browser, '4개 국어 · 카드 / 현금', '한국어 · English · 日本語 · 中文 — 고른 언어 하나로 끝까지', 2600);
-parts.push(dir);
 for (const s of SCENARIOS) {
   const name = `0${s.n}_${s.lang}_${s.pay}`;
   dir = `${TMP}/${name}`; mkdirSync(dir, { recursive: true }); frame = 0;
-  await titleCard(browser, s.title, s.sub, 1800);
   ok = (await run(browser, s, log)) && ok;
   parts.push(dir);
   console.log(`✔ ${name}: 화면 ${frame}장`);
@@ -173,7 +161,7 @@ for (const s of SCENARIOS) {
 await browser.close();
 
 try {
-  for (const d of parts.slice(1)) encode(d, `${OUT}/clips/${d.split('/').pop()}.mp4`);
+  for (const d of parts) encode(d, `${OUT}/clips/${d.split('/').pop()}.mp4`);
   // 통합본: 모든 프레임을 한 폴더 순서로 다시 이어 붙인다
   const all = `${TMP}/all`; mkdirSync(all, { recursive: true }); let k = 0;
   for (const d of parts) {
@@ -186,7 +174,7 @@ try {
     '-vf', 'fps=3,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4', `${OUT}/demo_4lang.gif`]);
   const total = k / FPS;
   console.log(`✔ docs/demo/demo_4lang.mp4 (${total.toFixed(1)}초) · demo_4lang.gif · clips/ 4개`);
-  for (const d of parts.slice(1)) { let n = 0; while (existsSync(`${d}/${String(n).padStart(5, '0')}.png`)) n++; clipSec.push(`${d.split('/').pop()} ${(n / FPS).toFixed(1)}초`); }
+  for (const d of parts) { let n = 0; while (existsSync(`${d}/${String(n).padStart(5, '0')}.png`)) n++; clipSec.push(`${d.split('/').pop()} ${(n / FPS).toFixed(1)}초`); }
   totalSec = total;
   if (total > MAX_TOTAL_SEC) { console.log(`✖ 통합본이 ${MAX_TOTAL_SEC}초를 넘음`); ok = false; }
   rmSync(TMP, { recursive: true, force: true });

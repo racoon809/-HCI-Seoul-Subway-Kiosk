@@ -23,6 +23,7 @@
     "device:check": "vite-node scripts/device-check.ts",
     "screens:pure": "vite-node scripts/pure-screens.ts",
     "demo:video": "vite-node scripts/demo-video.ts",
+    "demo:tour": "vite-node scripts/demo-tour.ts",
     "i18n:report": "vite-node scripts/i18n-report.ts"
   },
   "dependencies": {
