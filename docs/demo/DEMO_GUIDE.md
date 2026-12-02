@@ -1,6 +1,6 @@
 # 데모 영상 가이드 — 잠실 출발 · 4개 국어 × 카드 · 현금 (v4.4.7)
 
-> **기준 시점 안내 (2026-12-02)** — 아래 길이 · 제목 화면 설명은 이전 녹화 기준이다. 지금 영상은 제목 화면이 없고, 4개 국어 통합본은 145.6초(확인값: [`DEMO_CHECK.md`](DEMO_CHECK.md))다. 전체 메뉴 시연은 [`tour/`](tour/)(`npm run demo:tour`, 165.8초, 확인값: [`tour/DEMO_TOUR_CHECK.md`](tour/DEMO_TOUR_CHECK.md))에 있다.
+> **기준 시점 안내 (2026-12-02)** — 아래 길이 · 제목 화면 설명은 이전 녹화 기준이다. 지금 영상은 제목 화면이 없고, 4개 국어 통합본은 145.6초(확인값: [`DEMO_CHECK.md`](DEMO_CHECK.md))다. 전체 메뉴 시연은 [`tour/`](tour/)(`npm run demo:tour`, 첫 화면의 모든 선택 요소 · 8개 장면, 189.6초, 2026-12-03 재녹화, 확인값: [`tour/DEMO_TOUR_CHECK.md`](tour/DEMO_TOUR_CHECK.md))에 있다.
 
 | 파일 | 길이 | 내용 |
 |---|---|---|

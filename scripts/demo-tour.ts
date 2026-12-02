@@ -1,17 +1,18 @@
 /**
- * 전체 메뉴 시연 영상 자동 녹화 — "어디로 가시나요?" 첫 화면에서 시작해 앱의 모든 메뉴를 한국어로 차례로 사용한다.
+ * 전체 메뉴 시연 영상 자동 녹화 — "어디로 가시나요?" 첫 화면의 모든 선택 요소(언어 4개 · [시작하기] · "다른 일" 4개 · 하단 3개)와 연구자 패널을 차례로 사용한다.
  *   npm run build:single && npm run demo:tour   →   docs/demo/tour/
  *
  * 기존 `npm run demo:video`(4개 국어 × 카드 · 현금, docs/demo/demo_4lang.*)는 그대로 두고, 이 스크립트는 별도 폴더에 만든다.
  *
- * 장면 (설치역 잠실 · 한국어)
- *   ① 1회권     "어디로 가시나요?" → [시작하기] → 2호선 탭 → 검색창 초성 ㄱㄴ → 강남 → 경로·운임 자세히 → 카드 · 휴대폰 → 승인 → 카드 뽑기 → 배출구
- *   ② 우대권     [우대권 발매] → 시청 → 현금 → ₩1,000 → 거스름돈 → 배출구
- *   ③ 교통카드 충전 [교통카드 충전] → 교통카드 리더에 카드 → 5,000원 → 현금 → ₩5,000 → 카드 회수
- *   ④ 교통카드 구매 [교통카드 구매] → 티머니 교통카드 → 카드 · 휴대폰 → 배출구
- *   ⑤ 환불 · 권종변경 · 재사용 [환불·권종변경·재사용] → 보증금 환급 → 배출구에 1회권 넣기 → 환급금 수령
- *   ⑥ 보기 설정 · 음성 · 도움 요청 [보기 설정] → 확대 → 다크 → 고대비 → 라이트 → 낮은 화면 → [음성] 켜고 끄기 → [도움 요청]
- *   ⑦ 연구자 패널 위쪽 [연구자 패널 (UT 지표)] 열기 → 앞선 장면들의 기록 → 닫기
+ * 장면 (설치역 잠실) — 첫 화면 "어디로 가시나요?"에 보이는 모든 선택 요소를 화면 순서대로 쓴다
+ *   ① 언어 전환   첫 화면 오른쪽 위 ENGLISH → [Start] → 도착역 화면도 영어 → [Start over] 뒤에도 영어 유지 → 日本語 → 中文 → 한국어
+ *   ② 1회권       [시작하기] → 2호선 탭 → 검색창 초성 ㄱㄴ → 강남 → 경로·운임 자세히 → 카드 · 휴대폰 → 승인 → 카드 뽑기 → 배출구
+ *   ③ 교통카드 충전 "다른 일" [교통카드 충전] → 교통카드 리더에 카드 → 5,000원 → 현금 → ₩5,000 → 카드 회수
+ *   ④ 우대권       "다른 일" [우대권 발매] → 시청 → 현금 → ₩1,000 → 거스름돈 → 배출구
+ *   ⑤ 교통카드 구매 "다른 일" [교통카드 구매] → 티머니 교통카드 → 카드 · 휴대폰 → 배출구
+ *   ⑥ 환불 · 권종변경 · 재사용 "다른 일" [환불·권종변경·재사용] → 보증금 환급 → 배출구에 1회권 넣기 → 환급금 수령
+ *   ⑦ 보기 설정 · 음성 · 도움 요청 하단 [Aa 보기 설정] → 확대 → 다크 → 고대비 → 라이트 → 낮은 화면 → [음성] 켜고 끄기 → [도움 요청] 안내
+ *   ⑧ 연구자 패널  위쪽 [연구자 패널 (UT 지표)] 열기 → 앞선 장면들의 기록 → 닫기
  *
  * 결과
  *   docs/demo/tour/demo_tour_ko.mp4      통합본(1280px)
@@ -68,6 +69,15 @@ async function press(p: Page, sel: string, ms = 1200, text?: string) {
   await el.click(); await hold(p, ms);
 }
 const step = (p: Page) => p.evaluate(() => document.querySelector('main')?.getAttribute('aria-label') ?? '');
+const htmlLang = (p: Page) => p.evaluate(() => document.documentElement.lang);
+const LANG_BTN = (l: string) => `[role="group"][aria-label="Language / 언어"] button[lang="${l}"]`;
+/** 언어 단추를 누르고, <html lang>이 기대값인지 확인해 기록한다 */
+async function pickLang(p: Page, l: string, want: string, label: string, s: string[], ms = 2000) {
+  await press(p, LANG_BTN(l), ms);
+  const got = await htmlLang(p);
+  s.push(`${label}(lang=${got})`);
+  if (got !== want) throw new Error(`언어 전환 실패: ${l} → html lang=${got}`);
+}
 
 /**
  * 결제 이후를 끝까지 진행한다: 지폐 · 동전 선택창이 열려 있으면 정해진 금액을 넣고,
@@ -84,9 +94,21 @@ async function finish(p: Page, bill = '₩5,000', steps: string[]) {
   }
 }
 
-interface Scene { n: number; name: string; title: string; sub: string; run: (p: Page, steps: string[]) => Promise<void> }
+interface Scene { n: number; name: string; title: string; sub: string; pay: boolean; run: (p: Page, steps: string[]) => Promise<void> }
 const SCENES: Scene[] = [
-  { n: 1, name: 'ticket_search', title: '① 1회권 — 어디로 가시나요?', sub: '시작하기 → 노선 탭 → 검색(초성 ㄱㄴ) → 강남 → 경로·운임 → 카드', async run(p, s) {
+  { n: 1, name: 'language', title: '① 언어 전환 — 한국어 · ENGLISH · 日本語 · 中文', pay: false, sub: '오른쪽 위 언어 단추 → 다음 화면과 [처음으로] 뒤에도 고른 언어 유지', async run(p, s) {
+    await hold(p, 2200);                                             // "어디로 가시나요?" 첫 화면(기본 한국어)
+    s.push(`첫 화면(lang=${await htmlLang(p)})`);
+    await pickLang(p, 'en', 'en', 'ENGLISH', s, 2200);
+    await press(p, '[data-start]', 1800); s.push(`${await step(p)}(lang=${await htmlLang(p)})`);
+    await press(p, '[data-home]', 1800);
+    const kept = await htmlLang(p); s.push(`처음으로 뒤(lang=${kept})`);
+    if (kept !== 'en') throw new Error(`처음으로 뒤 언어 유지 실패: ${kept}`);
+    await pickLang(p, 'ja', 'ja', '日本語', s);
+    await pickLang(p, 'zh', 'zh-Hans', '中文', s);
+    await pickLang(p, 'ko', 'ko', '한국어', s, 1600);
+  } },
+  { n: 2, name: 'ticket_search', title: '② 1회권 — [시작하기] · 어디로 가시나요?', pay: true, sub: '시작하기 → 노선 탭 → 검색(초성 ㄱㄴ) → 강남 → 경로·운임 → 카드', async run(p, s) {
     await hold(p, 1800);                                            // "어디로 가시나요?" 첫 화면
     await press(p, '[data-start]', 1400); s.push(await step(p));
     await press(p, '[role="tab"]', 1300, '2호선'); s.push(await step(p));
@@ -103,14 +125,7 @@ const SCENES: Scene[] = [
     await press(p, 'main [data-method-tile] >> nth=0', 1400); s.push(await step(p));
     await finish(p, '₩5,000', s);
   } },
-  { n: 2, name: 'senior', title: '② 우대권 발매', sub: '우대권 → 시청 → 현금 ₩1,000 → 거스름돈 · 승차권', async run(p, s) {
-    await hold(p, 800);
-    await press(p, '[data-task="senior"]', 1400); s.push(await step(p));
-    await press(p, '.station-card', 1500, '시청'); s.push(await step(p));
-    await press(p, 'main [data-method-tile] >> nth=1', 1300); s.push(await step(p));
-    await finish(p, '₩1,000', s);
-  } },
-  { n: 3, name: 'charge', title: '③ 교통카드 충전', sub: '교통카드 리더에 카드 → 5,000원 → 현금 → 카드 회수', async run(p, s) {
+  { n: 3, name: 'charge', title: '③ 다른 일 — 교통카드 충전', pay: true, sub: '교통카드 리더에 카드 → 5,000원 → 현금 → 카드 회수', async run(p, s) {
     await hold(p, 800);
     await press(p, '[data-task="charge"]', 1400); s.push(await step(p));
     await press(p, '[data-device="reader"]', 1600); s.push(await step(p));
@@ -118,21 +133,28 @@ const SCENES: Scene[] = [
     await press(p, 'main [data-method-tile] >> nth=1', 1300); s.push(await step(p));
     await finish(p, '₩5,000', s);
   } },
-  { n: 4, name: 'buycard', title: '④ 교통카드 구매', sub: '티머니 교통카드 → 카드 · 휴대폰 → 배출구', async run(p, s) {
+  { n: 4, name: 'senior', title: '④ 다른 일 — 우대권 발매', pay: true, sub: '우대권 → 시청 → 현금 ₩1,000 → 거스름돈 · 승차권', async run(p, s) {
+    await hold(p, 800);
+    await press(p, '[data-task="senior"]', 1400); s.push(await step(p));
+    await press(p, '.station-card', 1500, '시청'); s.push(await step(p));
+    await press(p, 'main [data-method-tile] >> nth=1', 1300); s.push(await step(p));
+    await finish(p, '₩1,000', s);
+  } },
+  { n: 5, name: 'buycard', title: '⑤ 다른 일 — 교통카드 구매', pay: true, sub: '티머니 교통카드 → 카드 · 휴대폰 → 배출구', async run(p, s) {
     await hold(p, 800);
     await press(p, '[data-task="buycard"]', 1400); s.push(await step(p));
     await press(p, 'main button', 1500, '티머니'); s.push(await step(p));
     await press(p, 'main [data-method-tile] >> nth=0', 1300); s.push(await step(p));
     await finish(p, '₩5,000', s);
   } },
-  { n: 5, name: 'refund', title: '⑤ 환불 · 권종변경 · 재사용', sub: '보증금 환급 → 배출구에 1회권 넣기 → 500원 수령', async run(p, s) {
+  { n: 6, name: 'refund', title: '⑥ 다른 일 — 환불 · 권종변경 · 재사용', pay: true, sub: '보증금 환급 → 배출구에 1회권 넣기 → 500원 수령', async run(p, s) {
     await hold(p, 800);
     await press(p, '[data-task="refund"]', 1400); s.push(await step(p));
     await press(p, 'main button', 1500, '보증금 환급'); s.push(await step(p));
     await finish(p, '₩5,000', s);
     await hold(p, 1200); s.push(await step(p));
   } },
-  { n: 6, name: 'settings_voice_help', title: '⑥ 보기 설정 · 음성 · 도움 요청', sub: '확대 · 다크 · 고대비 · 낮은 화면 · 음성 켜기(영상에는 소리 없음) · 도움 요청', async run(p, s) {
+  { n: 7, name: 'settings_voice_help', title: '⑦ 하단 — 보기 설정 · 음성 · 도움 요청', pay: false, sub: '확대 · 다크 · 고대비 · 낮은 화면 · 음성 켜기(영상에는 소리 없음) · 도움 요청', async run(p, s) {
     await hold(p, 800);
     await press(p, 'button[aria-controls="kiosk-settings"]', 1400); s.push(await step(p));
     const set = '#kiosk-settings button';
@@ -146,9 +168,13 @@ const SCENES: Scene[] = [
     await press(p, 'button[aria-controls="kiosk-settings"]', 900);
     await press(p, 'button[aria-pressed]', 1600, '음성');
     await press(p, 'button[aria-pressed]', 900, '음성');
-    await press(p, 'button', 2400, '도움 요청'); s.push(await step(p));
+    await press(p, 'button', 0, '도움 요청');                         // 안내는 약 3초 뒤 사라지므로 누른 직후 읽는다
+    const help = (await p.locator('[role="status"]').first().innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+    s.push(help ? `도움 요청 안내: ${help}` : '도움 요청 안내 없음');
+    if (!help) throw new Error('도움 요청 안내가 보이지 않음');
+    await hold(p, 2000);
   } },
-  { n: 7, name: 'researcher_panel', title: '⑦ 연구자 패널 (UT 지표)', sub: '사용성 평가 때 쓰는 측정 기록 — TTFC · 과업 시간 · 잘못된 장치 조작 · CSV', async run(p, s) {
+  { n: 8, name: 'researcher_panel', title: '⑧ 연구자 패널 (UT 지표)', pay: false, sub: '사용성 평가 때 쓰는 측정 기록 — TTFC · 과업 시간 · 잘못된 장치 조작 · CSV', async run(p, s) {
     await hold(p, 600);
     await press(p, '[data-start]', 900);
     await press(p, '.station-card', 1200, '성수');
@@ -176,13 +202,13 @@ for (const sc of SCENES) {
   dir = `${TMP}/${name}`; mkdirSync(dir, { recursive: true }); frame = 0;
   await page.bringToFront();
   // 장면마다 처음 화면에서 시작(앞 장면의 기록은 유지)
-  const home = page.locator('button', { hasText: '처음으로' }).first();
+  const home = page.locator('[data-home]').first();
   if (await home.isVisible().catch(() => false)) { await home.click(); await page.waitForTimeout(400); }
   await badge(page, sc.title);
   const steps: string[] = [];
   let err = '';
   try { await sc.run(page, steps); } catch (e) { err = String(e).split('\n')[0] ?? ''; ok = false; }
-  const reached = steps.some((x) => /3단계/.test(x)) || sc.n >= 6;
+  const reached = sc.pay ? steps.some((x) => /3단계/.test(x)) : !err;
   if (!reached) ok = false;
   log.push(`| ${sc.title} | ${[...new Set(steps)].join(' → ') || '—'} | ${err ? '✖ ' + err : reached ? '✔' : '✖ 완료 단계 미도달'} |`);
   parts.push(dir);
@@ -218,11 +244,12 @@ writeFileSync(`${OUT}/DEMO_TOUR_CHECK.md`, `# 전체 메뉴 시연 영상 — �
 |---|---|---|
 ${log.join('\n')}
 
-설치역 **잠실** · 한국어 · 속도 배수 SLOW = ${SLOW} · 통합본 \`demo_tour_ko.mp4\` **${total.toFixed(1)}초** (상한 ${MAX_TOTAL_SEC}초) · 클립: ${secs.join(' · ')}
+설치역 **잠실** · ①은 4개 언어, ②~⑧은 한국어 · 속도 배수 SLOW = ${SLOW} · 통합본 \`demo_tour_ko.mp4\` **${total.toFixed(1)}초** (상한 ${MAX_TOTAL_SEC}초) · 클립: ${secs.join(' · ')}
 
 - 스크립트가 실수 없이 누른 기록이다. 사람의 사용 기록이나 사용성 평가 결과가 아니다.
-- 영상에는 소리가 없다. ⑥의 음성 안내는 버튼이 켜지는 모습만 보인다.
-- ⑦ 연구자 패널의 숫자는 이 녹화에서 스크립트가 누른 기록이다.
+- 영상에는 소리가 없다. ⑦의 음성 안내는 버튼이 켜지는 모습만 보인다(합성 음성 청취 검증이 아님).
+- 결제가 있는 장면(②~⑥)은 3단계(완료)에 도달해야 ✔, ①은 언어 4개 전환과 [처음으로] 뒤 언어 유지를, ⑦은 도움 요청 안내 표시를 확인해야 ✔이다.
+- ⑧ 연구자 패널의 숫자는 이 녹화에서 스크립트가 누른 기록이다.
 `);
 console.log(ok ? `✔ 전체 메뉴 시연 ${SCENES.length}개 장면 완료 (${total.toFixed(1)}초)` : '✖ 확인 실패 — docs/demo/tour/DEMO_TOUR_CHECK.md');
 process.exit(ok ? 0 : 1);
